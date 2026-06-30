@@ -1,0 +1,145 @@
+{
+  "profile_version": "2.1",
+  "profile_id": "neorv_basic_plus",
+  "description": "NeoRV32 on Alchitry Platinum V2 with CS42448 codec — v30/rev0",
+  "recovery_firmware": "/mnt/data-1tb/ai-design-studio/projects/alchitry-ptv2-neorv32/firmware/neorv32_exe.bin",
+  "hardware": {
+    "board": {
+      "name": "Alchitry-Platinum-V2",
+      "fpga": "xc7a100t",
+      "serial": "UNKNOWN_POPULATE_LATER"
+    },
+    "fpga_domain": {
+      "probe_mode": "off",
+      "probes": [
+        {
+          "type": "segger_jlink",
+          "priority": 1,
+          "device": "RISC-V",
+          "speed": 1000,
+          "interface": "JTAG",
+          "jtagconf": "-1,-1",
+          "description": "SEGGER J-Link EDU Mini — 1 MHz JTAG (codecbot proven)",
+          "enabled": false
+        },
+        {
+          "type": "xilinx_hw_manager",
+          "priority": 2,
+          "description": "Xilinx/AMD Hardware Manager via Vivado hw_server",
+          "enabled": false
+        },
+        {
+          "type": "picoprobe",
+          "priority": 3,
+          "description": "RP2040 Picoprobe via OpenOCD",
+          "enabled": false
+        },
+        {
+          "type": "duelprobe",
+          "priority": 4,
+          "description": "Dual probe (future — CMSIS-DAP + J-Link combined)",
+          "enabled": false
+        }
+      ],
+      "bitstream_identity": {
+        "method": "usercode",
+        "expected_usercode": "0x00002900",
+        "version_major": 0,
+        "version_minor": 29,
+        "version_patch": 0,
+        "bitstream_name": "neorv_basic_plus_top"
+      }
+    },
+    "cpu_domain": {
+      "core": "neorv32",
+      "console_interfaces": [
+        {
+          "type": "ftdi_uart",
+          "port": "/dev/serial/by-id/usb-Xilinx_Alchitry_Pt_V2_000000-if01-port0",
+          "baud": 19200,
+          "description": "FTDI FT2232 channel B (board UART) — stable by-id path, always interface 1"
+        },
+        {
+          "type": "ftdi_uart_fallback",
+          "port": "/dev/ttyUSB0",
+          "baud": 19200,
+          "description": "Fallback: first ttyUSB (may swap with AMD JTAG port)"
+        },
+        {
+          "type": "segger_rtt",
+          "description": "SEGGER RTT as console substitute (via J-Link)"
+        }
+      ],
+      "firmware_identity": {
+        "command": "id",
+        "expected_patterns": {
+          "platform": "alchitry-ptv2",
+          "fpga": "xc7a100t",
+          "bitstream": "neorv_basic_plus",
+          "firmware": "debug-console"
+        }
+      }
+    }
+  },
+  "peripherals": {
+    "i2c": {
+      "bus": 0,
+      "devices": {
+        "0x48": {
+          "type": "cs42448",
+          "description": "8-channel audio codec",
+          "status": "expected"
+        }
+      }
+    },
+    "spi": {
+      "devices": {
+        "flash": {
+          "type": "w25q64",
+          "cs_pin": "V9",
+          "description": "SPI flash for firmware storage",
+          "status": "known_issue",
+          "issue": "CS pin floating - missing in RTL wrapper"
+        },
+        "display": {
+          "type": "ili9341",
+          "cs_pin": "V8",
+          "description": "LCD display",
+          "status": "expected"
+        },
+        "touch": {
+          "type": "xpt2046",
+          "cs_pin": "U6",
+          "description": "Touch controller",
+          "status": "expected"
+        }
+      }
+    },
+    "gpio": {
+      "count": 7,
+      "description": "General purpose IO pins"
+    }
+  },
+  "artifacts": {
+    "firmware": {
+      "elf_path": "projects/alchitry-ptv2-neorv32/firmware/neorv_basic_plus.elf",
+      "bin_path": "projects/alchitry-ptv2-neorv32/firmware/neorv_basic_plus.bin",
+      "elf_sha256": "UNKNOWN_POPULATE_LATER",
+      "bin_sha256": "UNKNOWN_POPULATE_LATER",
+      "version": "v0.30.0"
+    },
+    "bitstream": {
+      "bit_path": "projects/alchitry-ptv2-neorv32/platform/build_artifacts/neorv_basic_plus_top.bit",
+      "bit_sha256": "d10b450214520612f945eaf9a022a286685f63825398e9c3629d47023bbd46d2",
+      "usercode": "0x00002900",
+      "version": "v0.29.0"
+    }
+  },
+  "known_good": {
+    "codec_register_profile": "profiles/codec-cs42448-known-good.json",
+    "firmware_hash": "UNKNOWN_POPULATE_LATER",
+    "bitstream_hash": "UNKNOWN_POPULATE_LATER"
+  },
+  "audit_log": "/mnt/data-1tb/ai-design-studio/audit/audit.jsonl",
+  "session_dir": "/mnt/data-1tb/ai-design-studio/debug-sessions/"
+}

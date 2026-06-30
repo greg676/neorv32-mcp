@@ -1,0 +1,10 @@
+# Hardware Debug MCP Server - Python Dependencies
+mcp>=1.28.0
+pyserial>=3.5
+pylink-square>=2.0.0
+fastapi>=0.138.0
+uvicorn>=0.49.0
+httpx>=0.28.0
+
+# MCP Bridge (for OWUI integration)
+mcpo>=0.0.20
